@@ -1,0 +1,47 @@
+# 讯飞翻译相关应用：改随身 WiFi 后停用（pm disable-user，可用 restore-apps.sh 恢复）
+# softsim / globalroaming（讯飞内置流量）默认不停用
+com.iflytek.easytrans.launcher
+com.iflytek.easytrans.translation.service
+com.iflytek.easytrans.ocr
+com.iflytek.easytrans.oral_learning
+com.iflytek.easytrans.sos
+com.iflytek.easytrans.pc.assist.translation
+com.iflytek.easytrans.personalcenter
+com.iflytek.easytrans.logservice
+com.iflytek.easytrans.location.lnh
+com.iflytek.translate.appstore
+com.iflytek.autofly.downloads
+
+# 与热点无关的原厂系统应用（打印、MIDI、投屏、工厂测试等）
+com.android.bips
+com.android.printspooler
+com.android.printservice.recommendation
+com.android.bluetoothmidiservice
+com.android.protips
+com.android.htmlviewer
+com.android.companiondevicemanager
+com.android.managedprovisioning
+com.dsi.ant.server
+com.svox.pico
+com.qualcomm.wfd.service
+com.qti.xdivert
+com.qualcomm.qti.perfdump
+com.qualcomm.qti.qmmi
+com.qualcomm.qti.auth.fidocryptoservice
+com.qualcomm.qti.services.secureui
+com.qualcomm.svi
+com.qti.service.colorservice
+
+# 定位、输入法、softSIM 控制、eSIM 管理（用户确认停用）
+com.qualcomm.location
+jp.co.omronsoft.openwnn
+com.softsim.control
+com.qualcomm.qti.lpa
+
+# 用户自装、与热点无关的工具（停用而非卸载，可恢复）
+com.kneo.easytrans.originaltranslator
+com.kneo.settingshub
+com.kgurgul.cpuinfo
+de.szalkowski.activitylauncher
+me.zhanghai.android.files
+com.catchingnow.andfiles.helper

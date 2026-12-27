@@ -1,0 +1,40 @@
+Using loader ~/ifly/Loaders/qualcomm/factory/msm8953/000460e100000000_cc3153a80293939b_fhprg_bqxpro_8953_peek.bin ...
+Waiting for the device
+Hint:   Press and hold vol up+dwn, connect usb. For some, only use vol up.
+Xiaomi: Press and hold vol dwn + pwr, in fastboot mode connect usb.
+        Run "./fastpwn oem edl".
+Other:  Run "adb reboot edl".
+Device detected :)
+Protocol version: 2, Version supported: 1
+Mode detected: sahara
+
+Version 0x2
+------------------------
+HWID:              0x0009a0e100000000 (MSM_ID:0x0009a0e1,OEM_ID:0x0000,MODEL_ID:0x0000)
+CPU detected:      "SDM450"
+PK_HASH:           0xcc3153a80293939b90d02d3bf8b23e0292e452fef662c74998421adad42a380f
+Serial:            <已隐去>
+
+Protocol version: 2, Version supported: 1
+Uploading loader ~/ifly/Loaders/qualcomm/factory/msm8953/000460e100000000_cc3153a80293939b_fhprg_bqxpro_8953_peek.bin ...
+32-Bit mode detected.
+Loader successfully uploaded.
+Trying to connect to firehose loader ...
+No --memory option set, we assume "eMMC" as default ..., if it fails, try using "--memory" with "UFS","NAND" or "spinor" instead !
+TargetName=MSM8953
+MemoryName=eMMC
+Version=1
+Trying to read first storage sector...
+Running configure...
+Storage report:
+total_blocks:30535680
+block_size:512
+page_size:512
+num_physical:3
+mfr_id:21
+serial_num:<已隐去>
+fw_version:3
+mem_type:eMMC
+prod_name:QE63MB
+Supported functions:
+-----------------
