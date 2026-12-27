@@ -1,6 +1,6 @@
-# 讯飞翻译机 EasyTrans 900：原厂镜像（回滚 Root 用）
+# 讯飞翻译机 EasyTrans 900：Root 镜像与原厂镜像
 
-讯飞翻译机 EasyTrans 900 拿 Root 后，想恢复成未 Root 的原厂状态，用这里的镜像。
+讯飞翻译机 EasyTrans 900 的 boot 镜像：原厂版用于回滚，32 位 Magisk 补丁版可以直接刷入拿 Root。
 
 - 设备：iFLYTEK EasyTrans 900（FCC ID 2AMI5-EASYTRANS-900），高通 SDM450，Android 8.1.0（纯 32 位），eMMC 非 A/B
 - 来源：作者自己的机器，2026-06-22 通过 EDL（9008）只读导出，导出后未做任何修改
@@ -12,10 +12,29 @@
 |---|---|---|
 | `easytrans900-boot.img` | 67108864 字节 | `d26e59092bda991268a2039b979d783e13edc393915409cd97d3e589d041dec1` |
 | `easytrans900-recovery.img` | 67108864 字节 | `fc759882d3e438323f5dec47b3bf822f06e58188abd230e794e08f2f4b9c6616` |
+| `easytrans900-boot-patched-32.img` | 67108864 字节 | `2c18e2ed47dd576873dd3d467cd40759ca09789a9ce79de0f25f334c6b05b49b` |
+| `Magisk-v30.7.apk` | 25278536 字节 | `40729525e298a11dad6e13586a29efa48a48e97cbf00203798e8047d1c710cb2` |
+
+- `easytrans900-boot` / `easytrans900-recovery`：原厂镜像，回滚用。
+- `easytrans900-boot-patched-32.img`：用 Magisk v30.7 的 armeabi-v7a（32 位）版，对上面的原厂 boot 打补丁得到，刷入即可 Root。这台机器芯片虽是 64 位，内核和用户空间都是纯 32 位，不要用 64 位 Magisk。
+- `Magisk-v30.7.apk`：打补丁和 Root 后管理用的 Magisk 版本。新版 Magisk 可能不再支持 Android 8，留在这里备用；官方下载：https://github.com/topjohnwu/Magisk/releases
 
 校验：`shasum -a 256 -c SHA256SUMS`（Linux 用 `sha256sum -c SHA256SUMS`）
 
 镜像不含序列号、IMEI 等设备唯一信息。
+
+## 直接拿 Root
+
+只适用于同型号同固件、且 Bootloader 已解锁的机器。先备份自己机器的 boot 和 recovery。
+
+```bash
+fastboot getvar unlocked          # 应显示 yes
+fastboot boot easytrans900-boot-patched-32.img   # 先临时启动测试，如果不支持再直接刷
+fastboot flash boot easytrans900-boot-patched-32.img
+fastboot reboot
+```
+
+开机后安装 `Magisk-v30.7.apk`，打开能看到已安装即为成功。
 
 ## 回滚 Root
 
