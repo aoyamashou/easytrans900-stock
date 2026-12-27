@@ -10,12 +10,16 @@
 |---|---|
 | `JOURNEY.md` | 全过程记录：选路线、备份、WebView 升级、Magisk 模块、踩坑、插 SIM 卡实测。序列号已隐去。 |
 | `scripts/` | 备份、构建、安装、精简、恢复、改热点密码。使用前先 `export ANDROID_SERIAL=你的设备序列号`。 |
+| `android/` | 安卓 App `cn.corndog.easytrans`（EasyTransScreen）源码，不用 Gradle：信息屏后端、桌面、热点守护。前端是上游 infoscreen（MIT，未修改），来源见 `android/assets/UPSTREAM.md` |
 | `magisk-module/easytrans-hotspot/` | Magisk 模块模板：priv-app 权限白名单、开机脚本、卸载恢复 |
 
 ## 没有包含的内容
 
-- **安卓 App 源码**（`android/`）：未在此公开，`build-apk.sh`、`build-module.sh` 因此不能直接构建。
 - **分区备份**：含 IMEI 与基带校准，不能公开。**动手前请务必备份你自己机器的分区**，用 `scripts/backup.sh`。
+
+## 构建
+
+`scripts/build-apk.sh` 编译 App，`scripts/build-module.sh` 打包成 Magisk 模块 zip，所需的 JDK 17、Android SDK（API 27 + build-tools 34.0.0）见 `JOURNEY.md` 第 7 节。首次构建会自动生成签名用的 keystore（保存在你本机，不在仓库里）。
 
 ## 说明
 

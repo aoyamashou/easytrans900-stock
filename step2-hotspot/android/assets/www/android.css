@@ -1,0 +1,2 @@
+/* EasyTrans（安卓）适配：只覆盖与 E5 硬件相关、安卓上不适用的部分 */
+[data-power="android_once"] { display: none !important; }
