@@ -13,6 +13,23 @@
 | `android/` | 安卓 App `cn.corndog.easytrans`（EasyTransScreen）源码，不用 Gradle：信息屏后端、桌面、热点守护。前端是上游 infoscreen（MIT，未修改），来源见 `android/assets/UPSTREAM.md` |
 | `magisk-module/easytrans-hotspot/` | Magisk 模块模板：priv-app 权限白名单、开机脚本、卸载恢复 |
 
+## 使用
+
+先 `export ANDROID_SERIAL=你的设备序列号`（`adb devices` 可查）。
+
+```bash
+./scripts/backup.sh          # 先备份基带/IMEI 等分区到 backup/（只读）
+./scripts/install.sh         # 构建 → 安装 Magisk 模块 → 重启
+./scripts/debloat.sh         # 可选：停用讯飞翻译相关应用
+./scripts/set-wifi.sh 名称 密码 # 修改热点名称和密码
+```
+
+## 回滚
+
+1. 在 Magisk 里移除“EasyTrans 随身 WiFi”模块，然后重启。原桌面和被改动的系统设置会自动恢复。
+2. 运行 `./scripts/restore-apps.sh`，重新启用讯飞应用。
+3. 极端情况下，可以用你自己备份的 `backup/<序列号>/` 分区镜像恢复。
+
 ## 没有包含的内容
 
 - **分区备份**：含 IMEI 与基带校准，不能公开。**动手前请务必备份你自己机器的分区**，用 `scripts/backup.sh`。
